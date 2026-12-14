@@ -4,6 +4,10 @@
 >
 >S'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
+# 14/12/2026
+
+- Les commandes info calculées ajoutées manuellement sur l'équipement *Jeedom interne* sont maintenant rafraîchies
+
 # 02/12/2025
 
 - Meilleure gestion de l'erreur "DivisionByZeroError"
