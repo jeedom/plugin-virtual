@@ -276,12 +276,16 @@ class virtual extends eqLogic {
 	}
 
 	public function refresh() {
-		if($this->getLogicalId() == 'jeedom::monitor'){
+		$isMonitor = ($this->getLogicalId() == 'jeedom::monitor');
+		if ($isMonitor) {
 			self::updateJeedomMonitor();
-			return;
 		}
 		try {
 			foreach ($this->getCmd('info') as $cmd) {
+				if ($isMonitor && $cmd->getLogicalId() != '') {
+					// commandes de Jeedom interne mises à jour par updateJeedomMonitor()
+					continue;
+				}
 				if ($cmd->getConfiguration('calcul') == '' || $cmd->getConfiguration('virtualAction', 0) != '0') {
 					continue;
 				}
