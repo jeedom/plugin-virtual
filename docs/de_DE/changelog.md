@@ -1,90 +1,94 @@
-# Changelog Virtual
+# Virtuelles Änderungsprotokoll
 
->**Wichtig**
+>**WICHTIG**
 >
->Wenn es keine Informationen über die Aktualisierung gibt, bedeutet dies, dass es sich nur um die Aktualisierung von Dokumentation, Übersetzung oder Text handelt.
+>Wenn keine Informationen zum Update vorhanden sind, bedeutet dies, dass es sich ausschließlich um eine Aktualisierung der Dokumentation, der Übersetzung oder des Textes handelt.
 
-# 
+# 14/12/2026
 
-- "
+- Die manuell auf dem *internen Jeedom*-Gerät hinzugefügten berechneten Info-Befehle werden nun aktualisiert
+
+# 02/12/2025
+
+- Bessere Behandlung des Fehlers „DivisionByZeroError“
 
 # 28/11/205
 
-- Unterstützung für benutzerdefinierte Gerätebilder (Jeedom 4.5)
-- Ein Fehler beim Importieren von Bestellungen wurde behoben
+- Unterstützung benutzerdefinierter Gerätebilder (Jeedom 4.5)
+- Behebung eines Fehlers beim Importieren von Befehlen
 
-# 08.07.2024
+# 07/08/2024
 
-- Es wurde eine Schaltfläche zum Erstellen eines Jeedom-Monitors hinzugefügt. Dabei handelt es sich um ein Gerät, mit dem Sie Informationen über Jeedom abrufen und auf Jeedom reagieren können.
+- Es wurde eine Schaltfläche zum Erstellen eines Jeedom-Monitors hinzugefügt. Dabei handelt es sich um ein Gerät, mit dem Sie Informationen aus Jeedom abrufen und Aktionen in Jeedom ausführen können.
 
-# 01.08.2024
+# 08/01/2024
 
 - Vorbereitung auf Jeedom 4.4
 
-# 10.02.2023
+# 02/10/2023
 
-- Es wurde eine Schaltfläche „Befehle importieren“ hinzugefügt, die ein Modal öffnet, um mehrere Befehle per Filter zum Erstellen der virtuellen Datei auszuwählen
+- Es wurde eine Schaltfläche „Bestellungen importieren“ hinzugefügt, die ein Modalfenster öffnet, in dem mehrere Bestellungen mithilfe eines Filters ausgewählt werden können, um den virtuellen Warenkorb zu erstellen
 
-# 15.12.2022
+# 15/12/2022
 
-- Eine Schaltfläche zum Ein-/Ausblenden von Rücksende-URL-Informationen für vertrauliche Geräte wurde hinzugefügt
-- Entfernen der Zugriffsschaltfläche für den Ausdruckstester, auf den jetzt zugegriffen werden kann **Extras > Expression Tester**
+- Hinzufügen einer Schaltfläche zum Ein- und Ausblenden sensibler Informationen in der Rück-URL eines Geräts
+- Die Schaltfläche für den Zugriff auf den Ausdrucks-Tester wurde entfernt; dieser ist nun über **Extras > Ausdrucks-Tester** erreichbar.
 
-# 17.10.2022
+# 17/10/2022
 
-- Befehlsliste für Jeedom v4.3 aktualisieren
+- Aktualisierung der Befehlsliste für Jeedom v4.3
 
-# 24.01.2022
+# 24/01/2022
 
-- V4.2-Optimierungen
+- Optimierungen V4.2
 
-# 11.11.2021
+# 11/11/2021
 
-- Schnittstellen- und Dokumentations-Update
+- Aktualisierung der Benutzeroberfläche und der Dokumentation
 
-# 08.02.2021
+# 02/08/2021
 
-- Fehlerbehebungen
+- Fehlerbehebung
 
-# 16.05.2020
+# 16/05/2020
 
-- Behebung eines Problems mit doppelter Meldung von Befehlen des Informationstyps
+- Behebung eines Problems, bei dem Befehle vom Typ „Information“ doppelt gemeldet wurden
 
-# 23.10.2019
+# 23/10/2019
 
-- Dokumentations-Update
-- Erzwungenes Löschen von Anführungszeichen während einer Berechnung für einen Befehl
-- Korrektur eines Rechenfehlers, wenn das Ergebnis den Wert "False" hat"
+- Aktualisierung der Dokumentation
+- Erzwungene Entfernung von Anführungszeichen bei einer Berechnung in einem Befehl
+- Behebung eines Berechnungsfehlers, wenn das Ergebnis den Wert „Falsch“ hat
 
-# 09/10/2019
+# 10/09/2019
 
-- Korrektur der erzwungenen Rundung an 2 Stellen bei digitalen Steuerungen
-- Hinzufügen eines Vorlagensystems zum schnellen Erstellen von Geräten
-- Fehlerbehebungen
+- Korrektur der erzwungenen Rundung auf zwei Stellen bei numerischen Befehlen
+- Einführung eines Vorlagensystems zum schnellen Erstellen von Geräten
+- Fehlerbehebung
 
-# 26.04.2019
+# 26/04/2019
 
-- Optimisation
+- Optimierung
 
-# 22.03.2019
+# 22/03/2019
 
-- Zusätzliche Sicherheit bei Endlosschleife
+- Einbau einer Schutzvorrichtung gegen Endlosschleifen
 
-# 18.03.2019
+# 18/03/2019
 
-- Fehlerbehebungen
-- Zusätzliche Sicherheit bei Endlosschleife
+- Fehlerbehebung
+- Einbau einer Schutzvorrichtung gegen Endlosschleifen
 
-# 13.03.2019
+# 13/03/2019
 
-- Dokumentations-Update
+- Aktualisierung der Dokumentation
 
-# 22.01.2019
+# 22/01/2019
 
-- Fehlerbehebungen
+- Fehlerbehebung
 
-# 21.01.2019
+# 21/01/2019
 
-- Korrektur eines Fehlers bei den Werten, die das Update eines Info-Befehls auslösen
-- Korrektur des Fehlers beim Kopieren eines Geräts, wenn der Befehl Aktualisieren vorhanden ist.
-- Zugabe des Expressionstesters
+- Behebung eines Fehlers bei den Werten, die die Aktualisierung eines Info-Befehls auslösen
+- Behebung des Fehlers beim Kopieren eines Geräts, wenn der Befehl „Aktualisieren“ vorhanden ist.
+- Hinzufügen des Ausdrucksprüfers

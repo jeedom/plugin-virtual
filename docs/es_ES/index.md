@@ -1,167 +1,167 @@
 # Complemento virtual
 
-El complemento **Virtual** permite la creación de equipos virtuales y controles virtuales.
+El complemento **Virtuel** permite crear dispositivos virtuales y comandos virtuales.
 
-En esta documentación, nombraremos un dispositivo creado por este complemento como un **equipo virtual**.
+En esta documentación, denominaremos a un dispositivo creado por este complemento como **dispositivo virtual**.
 
-El equipo virtual puede ser útil para las siguientes necesidades :
+Un equipo virtual puede resultar útil para las siguientes necesidades:
 
-- consolidar en un solo dispositivo la información y / o acciones de varios dispositivos físicos / virtuales,
-- crear equipos alimentados por una fuente externa a Jeedom *(Zibase, IPX800, etc)*,
-- duplicar el equipo para dividirlo en 2, por ejemplo,
-- realizar un cálculo en varios valores del equipo,
-- realizar múltiples acciones *(macro)*.
+- reunir en un único dispositivo la información y/o las acciones de varios dispositivos físicos o virtuales,
+- crear un dispositivo alimentado por una fuente externa en Jeedom *(Zibase, IPX800, etc.)*,
+- duplicar un dispositivo para dividirlo en dos, por ejemplo,
+- realizar un cálculo con varios valores de los equipos,
+- ejecutar múltiples acciones *(macro)*.
 
 >**IMPORTANTE**
 >
->No se debe abusar de los dispositivos virtuales porque conducen a un consumo excesivo generalizado *(cpu / memoria / intercambio / disco)*, tiempos de latencia más largos, desgaste de la tarjeta SD, etc ! Los virtuales son herramientas que se deben usar con moderación solo cuando sea necesario.
+>No hay que abusar de los entornos virtuales, ya que provocan un consumo excesivo general *(CPU/memoria/swap/disco)*, tiempos de latencia más largos, desgaste de la tarjeta SD, etc. Por lo tanto, ¡bajo NINGÚN CONCEPTO se deben duplicar (todos) los equipos en entornos virtuales sin que sea absolutamente necesario! Las máquinas virtuales son herramientas que deben utilizarse con moderación, únicamente cuando sea necesario.
 
-# Configuration
+# Configuración
 
 ## Configuración del complemento
 
-Este complemento no requiere ninguna configuración especial y simplemente debe activarse después de la instalación.
+Este complemento no requiere ninguna configuración especial y solo hay que activarlo tras la instalación.
 
-## Crear/actualizar monitor Jeedom
+## Crear/Actualizar el monitor de Jeedom
 
-Botón que le permite crear equipos de Internet Jeedom que le brindarán información interna sobre jeedom : 
+Botón que permite crear un dispositivo Jeedom de Internet que te proporcionará información interna sobre Jeedom:
 
-- para cada complemento que tenga un demonio, un comando sobre el estado del demonio
-- para cada complemento que tenga un demonio, un comando para iniciar el demonio
-- para cada complemento que tenga un demonio, un comando para detener el demonio
-- número de actualizaciones disponibles
-- número de mensajes en el centro de mensajes
-- versión de aflicción
+- Para cada complemento que tenga un demonio, un comando sobre el estado del demonio
+- Para cada complemento que tenga un demonio, un comando para iniciar el demonio
+- Para cada complemento que tenga un demonio, un comando para detenerlo
+- Número de actualizaciones disponibles
+- Número de mensajes en el centro de mensajes
+- versión de Jeedom
 - hacer una copia de seguridad
-- inicie la actualización de Jeedom (y complementos)
+- Iniciar la actualización de Jeedom (y de los complementos)
 
 
-## Configuración del equipo
+## Configuración de los dispositivos
 
-Los dispositivos virtuales son accesibles desde el menú **Complementos → Programación → Virtual**.
+Se puede acceder a los dispositivos virtuales desde el menú **Plugins → Programación → Virtual**.
 
-Haga clic en un dispositivo virtual para acceder a su página de configuración :
+Haz clic en un dispositivo virtual para acceder a su página de configuración:
 
-- **Nombre virtual** : nombre de su equipo virtual.
-- **Objeto padre** : indica el objeto padre al que pertenece el equipo,
-- **Categoría** : categorías de equipos *(puede pertenecer a varias categorías)*,
-- **Activar** : permite activar el equipo,
-- **Visible** : permite hacer visible el equipo en el salpicadero.
-- **Autorrealización** : Frecuencia de actualización de comandos de información *(por cron: hay un asistente disponible al hacer clic en el signo de interrogación al final de la línea)*.
-- **URL de retorno** : es posible cambiar el valor de una información virtual por API (``http://#IP_JEEDOM#/core/api/jeeApi.php?apikey=#APIKEY_VIRTUEL#Yplugin=virtualYtype=eventYid=#CMD_ID#Yvalue=#VALUE#``)
-- **Descripción virtual** : le permite describir el equipo virtual.
+- **Nombre del dispositivo virtual**: nombre de tu dispositivo virtual.
+- **Objeto principal**: indica el objeto principal al que pertenece el equipo,
+- **Categoría**: las categorías del equipo *(puede pertenecer a varias categorías)*,
+- **Activar**: permite activar el equipo,
+- **Visible**: permite que el equipo aparezca en el panel de control.
+- **Actualización automática**: Frecuencia de actualización de los comandos de información *(mediante cron; hay un asistente disponible al hacer clic en el signo de interrogación al final de la línea)*.
+- **URL de retorno**: es posible modificar el valor de un dato virtual mediante la API (``http://#IP_JEEDOM#/core/api/jeeApi.php?apikey=#APIKEY_VIRTUEL#&plugin=virtual&type=event&id=#CMD_ID#&value=#VALUE#``)
+- **Descripción del dispositivo virtual**: te permite describir el dispositivo virtual.
 
->**TRUCO**
+>**CONSEJO**
 >
->Concerniente a yo'**URL de retorno**, asegúrese de agregar ``/jeedom`` después ``#IP_JEEDOM#`` si es necesario.
+>En cuanto a la **URL de retorno**, asegúrate de añadir ``/jeedom`` después de ``#IP_JEEDOM#`` si es necesario.
 
-En la parte superior derecha tiene acceso a 3 botones además de los comunes a todos los complementos :
+En la esquina superior derecha tienes acceso a tres botones, además de los que son comunes a todos los complementos:
 
-- **Expresión** : abre el probador de expresiones para facilitar la implementación de ciertos virtuales.
-- **Plantilla** : le permite crear un dispositivo virtual muy rápidamente seleccionando una plantilla.
-- **Equipo de importación** : Duplica automáticamente el equipo existente como equipo virtual *(para ahorrar tiempo con el fin de dividir un equipo en 2, por ejemplo)*.
+- **Expresión**: abre el probador de expresiones para facilitar la configuración de determinados virtuales.
+- **Plantilla**: permite crear un dispositivo virtual muy rápidamente seleccionando una plantilla.
+- **Importar equipo**: permite duplicar automáticamente un equipo existente como equipo virtual *(para ahorrar tiempo a la hora de dividir un equipo en dos, por ejemplo)*.
 
-# Commandes
+# Controles
 
-Haciendo clic en la pestaña **Pedidos**, encontrarás la lista de controles virtuales :
+Al hacer clic en la pestaña **Comandos**, aparecerá la lista de comandos virtuales:
 
-- **IDENTIFICACIÓN** : el número de identificación del pedido.
-- **Apellido** :
-    - **Nombre de la orden** : el nombre que se muestra en el tablero.
-    - **Icono** : si corresponde, el icono que representa el pedido.
-    - **Comando de información relacionada** *(actions)* : utilizado para ingresar el comando de información de estado vinculado al comando de acción.
-- **Escribe** : tipo y subtipo,
-- **Valor** : permite dar el valor del comando de acuerdo con otro comando, una tecla *(cuando hacemos un cambio virtual)*, un cálculo, etc...
-- **Configuraciones** :
-    - **Valor de retorno de estado** Y **Duración antes de la devolución del estado** *(infos)* : le permite indicar que el valor debe volver a ``Y``, ``X minutes`` después de un cambio. Por ejemplo, en el caso de un detector de movimiento que emite solo al ser detectado, es útil poner ``0`` en valor y ``4`` de duración para que 4 minutos después de una detección de movimiento el valor del comando vuelva a ``0`` *(si no ha habido otras detecciones desde)*.
-    - **Información para actualizar** Y **valor de la información** *(actions)* : le permite indicar un comando de información para actualizar durante la ejecución del comando y el valor para asignarle.
-- **Opciones** :
-  - **Mostrar** : le permite mostrar el pedido en el tablero.
-  - **Guardar historial** : permite registrar el pedido.
-  - **Marcha atrás**: permite invertir el valor del comando *(información / solo binario)*.
-  - **Min / max** : límites de valor nominal *(puede estar vacío - min:0/max:100 por defecto)*.
-  - **Unidad** : unidad de valor de pedido *(puede estar vacío)*.
-  - **Lista de valores** : Lista de ``valeur|texte`` separados por un ``; (point-virgule)`` *(acción / lista solamente)*.
-- **Comportamiento** :
-    - **Configuración avanzada** *(ruedas dentadas)* : utilizado para mostrar la configuración avanzada del comando *(método de historización, widget, etc...)*.
-    - **Probar** : Se usa para probar el comando.
-    - **Borrar** *(signo -)* : permite eliminar el comando.
+- **ID**: el número de identificación del pedido.
+- **Nombre**:
+    - **Nombre del comando**: el nombre que se muestra en el panel de control.
+    - **Icono**: si procede, el icono que representa el comando.
+    - **Comando de información vinculado** *(acciones)*: permite introducir el comando de información de estado vinculado al comando de acción.
+- **Tipo**: el tipo y el subtipo,
+- **Valor**: permite asignar el valor del comando en función de otro comando, de una clave *(cuando se crea un interruptor virtual)*, de un cálculo, etc.
+- **Configuración**:
+    - **Valor de retorno de estado** y **Tiempo hasta el retorno de estado** *(información)*: permite indicar que el valor debe volver a ``Y``, ``X minutes`` tras un cambio. Por ejemplo, en el caso de un detector de movimiento que solo emite una señal cuando detecta movimiento, resulta útil configurar ``0`` en valor y ``4`` en tiempo, de modo que, 4 minutos después de detectar un movimiento, el valor del mando vuelva a ``0`` *(si no se han detectado otras desde entonces)*.
+    - **Información que hay que actualizar** y **valor de la información** *(acciones)*: permite indicar una orden de información que hay que actualizar al ejecutar la orden y el valor que hay que asignarle.
+- **Opciones**:
+  - **Mostrar**: permite mostrar el comando en el panel de control.
+  - **Registrar**: permite registrar el comando.
+  - **Invertir**: permite invertir el valor del comando *(solo info/binario)*.
+  - **Mín./Máx.**: límites de los valores del comando *(pueden dejarse en blanco; por defecto, mín.: 0/máx.: 100)*.
+  - **Unidad**: unidad del valor del pedido *(puede estar vacía)*.
+  - **Lista de valores**: Lista de ``valeur|texte`` separadas por un ``; (point-virgule)`` *(solo acción/lista)*.
+- **Acciones**:
+    - **Configuración avanzada** *(ruedas dentadas)*: permite visualizar la configuración avanzada del control *(método de registro, widget, etc.)*.
+    - **Probar**: permite probar el comando.
+    - **Eliminar** *(signo -)*: permite eliminar el comando.
 
 >**INFORMACIÓN**
 >
->Cada dispositivo virtual tiene un comando **Actualizar** que permite forzar la actualización de todos los comandos de información.
+>Cada dispositivo virtual dispone de un comando **Actualizar** que permite forzar la actualización de todos los comandos de información.
 
-# Ejemplos virtuales
+# Ejemplos de virtuales
 
 ## Interruptor virtual
 
-Para hacer un cambio virtual, debe agregar 2 acciones virtuales como esta :
+Para crear un interruptor virtual, hay que añadir dos acciones virtuales de la siguiente manera:
 
 ![virtual5](../images/virtual5.png)
 
-Luego guarda y Jeedom agregará automáticamente el comando de información virtual :
+A continuación, guarda los cambios y Jeedom añadirá automáticamente el comando de información virtual:
 
 ![virtual6](../images/virtual6.png)
 
-Agregar en la acción "órdenes" ``On`` y ``Off``, El orden ``Etat`` (esto le permite a Jeedom hacer el enlace con el comando de estado).
+Añade «acción» a los comandos ``On`` y ``Off``, el control ``Etat`` (esto permite a Jeedom establecer la conexión con el control de estado).
 
-Para tener un buen widget, debes ocultar el comando de estado :
+Para que el widget quede bonito, hay que ocultar el comando de estado:
 
 ![virtual7](../images/virtual7.png)
 
-Asigne un widget que gestione los comentarios de estado a los 2 comandos de acción, por ejemplo, aquí el widget de luz. Para hacer esto, haga clic en la pequeña rueda con muesca en frente del control ``On`` y en la segunda pestaña seleccione ``light`` como widget :
+Asigna un widget que gestione la respuesta de estado a los dos comandos de acción; por ejemplo, en este caso, el widget «light». Para ello, haz clic en la ruedecilla dentada situada junto al comando. ``On`` y, en la segunda pestaña, selecciona ``light`` como widget:
 
 ![virtual8](../images/virtual8.png)
 
-Guardar y hacer lo mismo para el pedido ``Off``. Y obtendrá un buen widget que cambiará de estado al hacer clic :
+Guárdalo y haz lo mismo con el comando ``Off``. Y obtendrás un bonito widget que cambiará de estado al hacer clic:
 
 ![virtual9](../images/virtual9.png)
 
 ## Control deslizante virtual
 
-Para hacer un control deslizante virtual, debe agregar una acción virtual como esta :
+Para crear un control deslizante virtual, hay que añadir una acción virtual de la siguiente manera:
 
 ![virtual12](../images/virtual12.png)
 
-Como antes después de la copia de seguridad, Jeedom creará automáticamente el comando de información :
+Al igual que hace un momento, tras guardar los cambios, Jeedom creará automáticamente el comando «info»:
 
 ![virtual13](../images/virtual13.png)
 
-Y como antes, es recomendable vincular la acción al comando de estado y ocultarlo.
+Y, como se ha mencionado anteriormente, se recomienda vincular la acción al comando de estado y ocultar este último.
 
 ## Interruptor de palanca
 
-Así es como se hace un interruptor tipo palanca (o pulsador), para ello tienes que crear una acción virtual de este tipo :
+A continuación te explicamos cómo crear un interruptor de tipo palanca (o pulsador). Para ello, debes crear una acción virtual de este tipo:
 
 ![virtual14](../images/virtual14.png)
 
-Luego guarda para ver aparecer el comando de estado :
+A continuación, guarda los cambios para que aparezca el comando de estado:
 
 ![virtual15](../images/virtual15.png)
 
-Aquí es necesario en el valor del comando de acción poner ``not(#[...][...][Etat]#)`` *(reemplácelo con su propio pedido)* y vincular el estado al comando de acción (tenga cuidado, no debe ocultar el comando de estado esta vez). También debe colocar el comando de información en subtipo binario.
+Aquí hay que introducir en el valor de la acción de comando ``not(#[...][...][Etat]#)`` *(sustituye por tu propio comando)* y vincula el estado al comando de acción (atención: esta vez no debes ocultar el comando de estado). También hay que pasar el comando info en subtipo binario.
 
-## Pedidos múltiples
+## Múltiples comandos
 
-Para hacer un cálculo en múltiples pedidos, es muy fácil ! Simplemente cree un comando virtual de tipo ``info/Numérique`` y en el campo valor pon tus cálculos. El probador de expresiones puede ayudarlo con este paso para validar. Por ejemplo, para promediar 2 temperaturas :
+¡Hacer un cálculo con varios comandos es muy fácil! Solo tienes que crear un comando virtual de tipo ``info/Numérique`` y, en el campo «valor», introduce tus cálculos. El comprobador de expresiones puede ayudarte en este paso a validarlos. Por ejemplo, para calcular la media de dos temperaturas:
 
 ![virtual10](../images/virtual10.png)
 
-Varios puntos para hacer correctamente :
+Hay varios aspectos que hay que tener en cuenta:
 
-- Elija el subtipo de acuerdo con el tipo de información (aquí cálculo del promedio para que sea un valor numérico),
-- Ponga paréntesis en los cálculos, esto le permite estar seguro del resultado de la operación,
-- Pon la unidad bien,
-- Marque la casilla para iniciar sesión si es necesario.
+- Elegir correctamente el subtipo en función del tipo de información (en este caso, se trata del cálculo de una media, por lo que es un valor numérico),
+- Poner paréntesis en los cálculos permite asegurarse del resultado de la operación,
+- Colocar correctamente la unidad,
+- Marca la casilla para guardar el historial si es necesario.
 
-Veremos aquí cómo hacer un pedido que apagará 2 luces. Nada podría ser más simple, simplemente cree un comando virtual de tipo ``action/Défaut`` y poner los 2 comandos separados por un ``YY`` :
+Aquí veremos cómo crear un comando que apague dos luces. No puede ser más sencillo: basta con crear un comando virtual de tipo ``action/Défaut`` y colocar los dos comandos separados por un ``&&`` :
 
 ![virtual11](../images/virtual11.png)
 
-Es imperativo que el subtipo del comando sea el mismo que los subtipos de los comandos controlados. Por tanto, todos los comandos del campo de valor deben tener el mismo subtipo *(todos los "otros" o todos los "controles deslizantes" o todos los de tipo "color", etc...)*.
+Es imprescindible que el subtipo del comando sea el mismo que los subtipos de los comandos controlados. Por lo tanto, todos los comandos del campo «valor» deben tener el mismo subtipo *(todos «otro», todos «deslizador», todos de tipo «color», etc.)*.
 
-## Retroalimentación de estado virtual
+## Respuesta de estado virtual
 
-Cuando se utiliza un equipo que no tiene una retroalimentación de estado y si este equipo está controlado solo por Jeedom, es posible tener una retroalimentación de estado virtual. Esto requiere crear un virtual que tome los comandos de acciones (ej: On & Off) del equipo y que tiene un comando de información (el). Luego debe completar la columna Parámetro para cada comando de acción, seleccionando el nombre del comando de información (estado) y dando el valor que debe tomar.
+Cuando se utiliza un dispositivo que no dispone de información de estado y dicho dispositivo se controla únicamente a través de Jeedom, es posible obtener una información de estado virtual. Para ello, hay que crear un dispositivo virtual que recoja los comandos de acción (por ejemplo: Encendido y Apagado) del equipo y que cuente con un comando de información (el estado). A continuación, hay que rellenar la columna «Parámetro» para cada comando de acción, seleccionando el nombre del comando de información (estado) e indicando el valor que debe adoptar.
 
-También podemos imaginar una virtual que enciende / apaga varias lámparas (comandos de acciones separados por &&) y, por lo tanto, tiene un estado de este comando general.
+También se puede imaginar un comando virtual que encienda o apague varias lámparas (acciones separadas por &&) y así obtener un estado de este comando general.

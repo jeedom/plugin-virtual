@@ -1,90 +1,94 @@
 # Registro de cambios virtual
 
->**Importante**
+>**IMPORTANTE**
 >
->Si no hay información sobre la actualización, significa que se trata solo de la actualización de la documentación, la traducción o el texto.
+>Si no hay información sobre la actualización, es porque esta se refiere únicamente a la actualización de la documentación, la traducción o el texto.
 
-# 
+# 14/12/2026
 
-- "
+- Los comandos de información calculados que se han añadido manualmente en el equipo *Jeedom interno* ahora se actualizan
+
+# 02/12/2025
+
+- Mejor gestión del error «DivisionByZeroError»
 
 # 28/11/205
 
-- Soporte para imágenes de equipos personalizados (Jeedom 4.5)
-- Se corrigió un error al importar pedidos
+- Compatibilidad con imágenes personalizadas de los dispositivos (Jeedom 4.5)
+- Se ha corregido un error en la importación de pedidos
 
-# 08/07/2024
+# 07/08/2024
 
-- Se agregó un botón para crear el monitor Jeedom, este es un equipo que le permite recuperar información sobre Jeedom y actuar sobre Jeedom.
+- Se ha añadido un botón para crear un monitor de Jeedom, un dispositivo que te permite obtener información de Jeedom y realizar acciones en Jeedom.
 
 # 08/01/2024
 
-- Preparándose para el apuro 4.4
+- Preparación para Jeedom 4.4
 
-# 10/02/2023
+# 02/10/2023
 
-- Se agregó un botón Importar comandos, que abre un modo para seleccionar varios comandos por filtro para crear el virtual
+- Se ha añadido un botón «Importar pedidos», que abre una ventana emergente para seleccionar varios pedidos mediante filtros con el fin de crear el pedido virtual.
 
 # 15/12/2022
 
-- Se agregó un botón para mostrar/ocultar información de URL de devolución de equipos confidenciales
-- Eliminación del botón de acceso al probador de expresión ahora accesible por **Herramientas > Probador de expresiones**
+- Se ha añadido un botón que permite mostrar u ocultar la información confidencial de la URL de retorno de un dispositivo
+- Se ha eliminado el botón de acceso al comprobador de expresiones, al que ahora se puede acceder desde **Herramientas > Comprobador de expresiones**
 
 # 17/10/2022
 
-- Lista de comandos de actualización para Jeedom v4.3
+- Actualización de la lista de comandos para Jeedom v4.3
 
 # 24/01/2022
 
-- Optimizaciones V4.2
+- Mejoras de la versión 4.2
 
 # 11/11/2021
 
-- actualización de interfaz y documentación
+- Actualización de la interfaz y la documentación
 
 # 02/08/2021
 
-- Correcciones de errores
+- Corrección de errores
 
 # 16/05/2020
 
-- Corrección de un problema con informes duplicados de comandos de tipo de información
+- Se ha corregido un problema por el que se enviaban por duplicado los comandos de tipo «información».
 
 # 23/10/2019
 
-- Actualización de documentación
-- Eliminación forzada de comillas durante un cálculo en un comando
-- Corrección de un error de cálculo si el resultado tiene el valor "Falso"
+- Actualización de la documentación
+- Eliminación forzada de las comillas al realizar un cálculo en un comando
+- Corrección de un error de cálculo cuando el resultado es «Falso».
 
 # 10/09/2019
 
-- Corrección de redondeo forzado en 2 dígitos en controles digitales
-- Adición de un sistema de plantillas para crear equipos rápidamente
-- Correcciones de errores
+- Corrección del redondeo forzado a dos cifras en los controles numéricos
+- Se ha añadido un sistema de plantillas para crear dispositivos rápidamente
+- Corrección de errores
 
 # 26/04/2019
 
-- Optimisation
+- Optimización
 
 # 22/03/2019
 
-- Mayor seguridad en caso de bucle infinito
+- Incorporación de una medida de seguridad en caso de bucle infinito
 
 # 18/03/2019
 
-- Correcciones de errores
-- Mayor seguridad en caso de bucle infinito
+- Corrección de errores
+- Incorporación de una medida de seguridad en caso de bucle infinito
 
 # 13/03/2019
 
-- Actualización de documentación
+- Actualización de la documentación
 
 # 22/01/2019
 
-- Correcciones de errores
+- Corrección de errores
 
 # 21/01/2019
 
-- Corrección de un error en los valores que provocan la actualización de un comando de información
-- Corrección del error al copiar un dispositivo si existe el comando Actualizar.
-- Adición del probador de expresión
+- Se ha corregido un error relacionado con los valores que activan la actualización de un comando «info».
+- Se ha corregido el error que se producía al copiar un dispositivo si existía el comando «Actualizar».
+- Incorporación del comprobador de expresiones
