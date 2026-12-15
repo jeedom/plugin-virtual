@@ -1,18 +1,57 @@
 name: translate
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - beta
+    branches: [beta]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  statuses: write
+  actions: write
+
+concurrency:
+  group: translations-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   auto-translate:
+    if: github.ref == 'refs/heads/beta'
     runs-on: ubuntu-latest
     steps:
-      - uses: jeedom/jeetranslate@main
+      - uses: jeedom/jeetranslate@3ea222770466dedce675c6638513d9b38a2c5382
         with:
+          direct_commit: true
           deepl_api_key: ${{ secrets.DEEPL_API_KEY }}
+          target_languages: en_US,es_ES,de_DE,it_IT,pt_PT
           include_empty_translation: false
-          target_languages: "en_US,es_ES,de_DE,it_IT,pt_PT"
-          use_core_translations: true
+
+      - uses: jeedom/jeetranslate-docs@411e97896394a4e42751e1665e8b85456b3cce16
+        with:
+          direct_commit: true
+          existing_checkout: plugin
+          deepl_api_key: ${{ secrets.DEEPL_API_KEY }}
+
+      - name: Check translations and trigger workflows on the final commit
+        working-directory: plugin
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          for file in core/i18n/{en_US,es_ES,de_DE,it_IT,pt_PT}.json; do
+            jq -e 'length > 0' "$file" >/dev/null
+          done
+          for file in docs/{fr_FR,en_US,es_ES,de_DE}/{index,changelog}.md; do
+            test -s "$file" || { echo "::error::Missing or empty $file"; exit 1; }
+          done
+
+          sha=$(git rev-parse HEAD)
+          if [ "$sha" != "$GITHUB_SHA" ]; then
+            gh workflow run work.yml --ref beta
+          fi
+          if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null || ! git diff --quiet "$BEFORE" HEAD -- docs; then
+            gh workflow run docs.yml --ref beta
+          fi
+          gh api --silent --method POST "repos/$GITHUB_REPOSITORY/statuses/$sha" \
+            -f context=jeedom/translations -f state=success \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

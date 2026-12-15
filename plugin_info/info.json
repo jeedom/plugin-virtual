@@ -13,8 +13,8 @@
 	"author": "Jeedom SAS",
 	"require": "4.3",
 	"category": "programming",
-	"changelog": "https://doc.jeedom.com/#language#/plugins/programming/virtual/changelog",
-	"documentation": "https://doc.jeedom.com/#language#/plugins/programming/virtual/",
+	"changelog": "https://doc.jeedom.com/plugins/programming/virtual/#language#/changelog",
+	"documentation": "https://doc.jeedom.com/plugins/programming/virtual/#language#/",
 	"language": [
 		"de_DE",
 		"en_US",
@@ -33,6 +33,6 @@
 		"mobile",
 		"v4"
 	],
-	"changelog_beta": "https://doc.jeedom.com/#language#/plugins/programming/virtual/beta/changelog",
-	"documentation_beta": "https://doc.jeedom.com/#language#/plugins/programming/virtual/beta"
+	"changelog_beta": "https://doc.jeedom.com/plugins/programming/virtual/beta/#language#/changelog",
+	"documentation_beta": "https://doc.jeedom.com/plugins/programming/virtual/beta/#language#/"
 }

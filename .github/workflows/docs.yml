@@ -1,0 +1,21 @@
+name: Docs
+
+on:
+  push:
+    branches: [master]
+    paths: ['docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/beta' || github.ref == 'refs/heads/master'
+    uses: jeedom/workflows/.github/workflows/docs-publish.yml@main
+    secrets:
+      docs_repo_token: ${{ secrets.DOCS_REPO_TOKEN }}
